@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type it once: connecting the software your company already uses</title>
+<meta name="description" content="Orders, deliveries and supplier invoices entered one time and passed on to stock and accounts. Fixed price, for companies in Singapore.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Type it once.">
+<meta property="og:description" content="Orders, deliveries and supplier invoices entered one time and passed on to stock and accounts. Fixed price, for companies in Singapore.">
+<meta property="og:url" content="https://ethanzaidev-collab.github.io/type-it-once/">
+<meta property="og:image" content="https://ethanzaidev-collab.github.io/type-it-once/share.jpg">
+<link rel="canonical" href="https://ethanzaidev-collab.github.io/type-it-once/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2312352b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffdf57' d='M7 8h18v5h-6v12h-6V13H7z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 750;font-stretch:90% 115%;font-display:swap}
+:root{--ink:#12352b;--soft:#4c6a60;--leaf:#dcefe3;--line:#a9cbb8;--typed:#ffdf57;--stop:#b3261e;--page:min(1120px,100% - 2.5rem)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.55 Archivo,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{width:var(--page);margin-inline:auto}
+h1,h2,h3,p,ol,dl,dd,figure,table{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button,input{font:inherit;color:inherit}
+
+.top{background:var(--leaf);padding:1.25rem 0 4rem}
+.who{color:var(--soft);font-size:1rem}
+h1{font-size:clamp(3.4rem,1.2rem + 9.6vw,8.2rem);line-height:.92;font-weight:750;font-stretch:112%;letter-spacing:-.045em;margin:2.5rem 0 1.5rem}
+.lead{max-width:35rem;font-size:1.25rem;line-height:1.5}
+.send{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;font-size:1.125rem;padding:.9rem 1.5rem}
+.send:hover{background:#0a241d}
+.top .send{margin-top:1.75rem}
+
+/* One entry, three places */
+.once{margin-top:3.5rem;display:grid;grid-template-columns:minmax(0,1fr)}
+.card{background:#fff;border:2px solid var(--ink);padding:1.1rem 1.25rem 1.25rem;font-variant-numeric:tabular-nums}
+.card h2{font-size:1.0625rem;font-weight:700;margin-bottom:.7rem}
+.card table{width:100%;border-collapse:collapse}
+.card th,.card td{padding:.35rem 0;text-align:right;font-weight:400;border-top:1px solid var(--line)}
+.card th{text-align:left;color:var(--soft);padding-right:1rem}
+.entry label{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--line);padding:.6rem 0;font-weight:650}
+.entry input{width:6.5rem;text-align:right;background:var(--typed);border:2px solid var(--ink);padding:.4rem .6rem;font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;border-radius:0}
+.entry p{color:var(--soft);font-size:1rem;margin-top:.6rem}
+mark{background:var(--typed);color:inherit;padding:.05em .3em;font-weight:700}
+mark.off{background:none;font-weight:400;padding:0}
+.entry input{appearance:textfield;-moz-appearance:textfield}.entry input::-webkit-inner-spin-button{display:none}
+.places{display:grid;gap:1rem;position:relative;padding-top:2rem}
+.places::before{content:"";position:absolute;left:50%;top:0;height:2rem;border-left:2px solid var(--ink)}
+.held{border-color:var(--stop)}
+.verdict{font-weight:650;margin-top:.6rem}
+.held .verdict{color:var(--stop)}
+
+section{padding:4.5rem 0}
+h2.big{font-size:clamp(1.8rem,1.3rem + 1.9vw,2.75rem);line-height:1.08;font-weight:720;font-stretch:108%;letter-spacing:-.025em;margin-bottom:1rem;max-width:20em;text-wrap:balance}
+.text{max-width:39rem}
+.shots{display:grid;gap:2rem;margin:2.25rem 0 2.5rem;align-items:start}
+.shots img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+figcaption{margin-top:.7rem;color:var(--soft);font-size:1rem}
+.screen{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:2px solid var(--ink);background:var(--ink);cursor:pointer;overflow:hidden;margin-top:1.5rem}
+.screen img,.screen video{display:block;width:100%;height:100%;object-fit:cover}
+.screen span{position:absolute;left:1rem;bottom:1rem;background:var(--ink);color:#fff;font-weight:650;padding:.7rem 1.1rem}
+
+.how{background:var(--ink);color:#fff}
+.how :focus-visible{outline-color:var(--typed)}
+.how ol{list-style:none;counter-reset:s;display:grid;gap:1.75rem 3rem;margin-top:2rem}
+.how li{counter-increment:s;border-top:2px solid #5c8374;padding-top:1rem}
+.how h3{font-size:1.25rem;font-weight:700;margin-bottom:.3rem}
+.how h3::before{content:counter(s) ". "}
+.price{margin-top:3rem;display:grid;gap:.5rem 3rem;align-items:baseline}
+.price strong{font-size:clamp(2rem,1.4rem + 2.4vw,3.25rem);font-weight:750;font-stretch:108%;letter-spacing:-.03em;line-height:1.05;color:var(--typed)}
+.price p{max-width:34rem}
+
+.ask dl{display:grid;gap:2rem 4rem;margin-top:2rem}
+.ask dt{font-weight:700;font-size:1.1875rem;margin-bottom:.3rem}
+.ask dd{max-width:36rem}
+.end{background:var(--leaf)}
+.end .text{margin-bottom:1.5rem}
+.address{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1.25rem}
+.address button{background:none;border:2px solid var(--ink);padding:.4rem .9rem;cursor:pointer;font-weight:600}
+.address button:hover{background:#fff}
+footer{padding:1.5rem 0 2.5rem;color:var(--soft);font-size:1rem}
+
+@media (min-width:900px){
+  .once{grid-template-columns:minmax(0,1fr) 5rem minmax(0,1.35fr);align-items:center}
+  .places{padding:0;grid-column:3}
+  .places::before{display:none}
+  .places .card{position:relative}
+  .places .card::before{content:"";position:absolute;right:100%;top:50%;width:2.6rem;border-top:2px solid var(--ink)}
+  .places .card::after{content:"";position:absolute;right:calc(100% + 2.5rem);border-left:2px solid var(--ink);top:-.7rem;bottom:-.7rem}
+  .places .card:first-child::after{top:50%}
+  .places .card:last-child::after{bottom:50%}
+  .entry{position:relative}
+  .entry::after{content:"";position:absolute;left:100%;top:50%;width:2.55rem;border-top:2px solid var(--ink)}
+  .shots{grid-template-columns:1fr 1.15fr}
+  .how ol{grid-template-columns:repeat(4,1fr)}
+  .price{grid-template-columns:auto 1fr}
+  .ask dl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:359px){.card{padding-inline:.8rem}.entry input{width:5.5rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="who">Ethan Z., software engineer in Singapore</p>
+  <h1>Type it once.</h1>
+  <p class="lead">I connect the software your company already uses, so an order, a delivery or a supplier invoice is entered one time and reaches everyone who needs it.</p>
+  <a class="send" href="mailto:ethan.z.ai.dev@gmail.com?subject=We%20type%20this%20twice&amp;body=Hello%20Ethan%2C%0A%0AWhat%20we%20type%20twice%3A%0AThe%20software%20we%20use%3A%0A">Tell me what you type twice</a>
+
+  <div class="once" role="group" aria-label="Example you can try">
+    <div class="card entry">
+      <h2>Supplier invoice: bearing 6205, S$3.85 each</h2>
+      <label>Quantity billed <input id="qty" type="number" inputmode="numeric" min="0" max="9999" value="40"></label>
+      <p>Try another number. This is an invented example, with 40 on order.</p>
+    </div>
+    <div class="places" aria-live="polite">
+      <div class="card"><h2>Stock list</h2><table><tr><th scope="row">Bearing 6205, was 112</th><td><mark id="stock"></mark></td></tr></table></div>
+      <div class="card"><h2>Accounts</h2><table><tr><th scope="row">Goods</th><td><mark id="net"></mark></td></tr><tr><th scope="row">GST 9%</th><td id="gst"></td></tr><tr><th scope="row">To pay</th><td id="sum"></td></tr></table></div>
+      <div class="card" id="check"><h2>Order check</h2><table><tr><th scope="row">Ordered 40, billed</th><td><mark id="billed"></mark></td></tr></table><p class="verdict" id="verdict"></p></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2 class="big">One connection I have already built</h2>
+  <p class="text">A supplier invoice comes in as a PDF or a scan. The program reads it, works out every sum again, and compares it with the purchase order and the delivery. Then it puts the bill into QuickBooks. If the bank account is not the one you have on file, or a price is above the agreed one, a person sees it first.</p>
+  <div class="shots">
+    <figure><img src="invoice.jpg" width="850" height="650" loading="lazy" alt="An invented supplier invoice with three lines and a total of 1,972.28. Each value that was read is outlined."><figcaption>The invoice, with every value that was read marked on it</figcaption></figure>
+    <figure><img src="bill.jpg" width="1215" height="735" loading="lazy" alt="The bill in QuickBooks Online with the same vendor, dates and total of 1,972.28."><figcaption>The bill in a QuickBooks test company. A person chose the account for one line, and the program filled in the rest.</figcaption></figure>
+  </div>
+  <p class="text">The video shows the checks at work: two minutes, no sound, 4.8 MB. All companies in it are invented.</p>
+  <button class="screen" type="button" aria-label="Play the video, 2 minutes, 4.8 MB"><img src="poster.jpg" width="960" height="540" loading="lazy" alt="The program shows an invoice whose parts do not add up to its total."><span>Play the video</span></button>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <h2 class="big">How a project goes</h2>
+  <ol>
+    <li><h3>You name it</h3><p>One line by email is enough, such as “we copy orders from email into our stock system”.</p></li>
+    <li><h3>We look at it together</h3><p>Where the data starts, where it has to go, and what a person must still decide.</p></li>
+    <li><h3>I build it on a copy</h3><p>You try it with test records before it touches your real ones.</p></li>
+    <li><h3>It goes live</h3><p>What does not match waits for your team. Everything else goes through.</p></li>
+  </ol>
+  <div class="price"><strong>S$3,000 to S$5,000</strong><p>For a first project that connects one step. The exact price is fixed before I start. If the job is bigger than that, or not worth doing, I will say so.</p></div>
+</div></section>
+
+<section class="ask"><div class="wrap">
+  <h2 class="big">Fair questions</h2>
+  <dl>
+    <div><dt>Has a company used this yet?</dt><dd>No. It runs on test data and in a QuickBooks test company. You would be among the first, which is why the price is low.</dd></div>
+    <div><dt>We do not use QuickBooks. Does that matter?</dt><dd>Often not. Xero, and most software that can export files or be reached by other programs, can be connected. I check yours before I name a price.</dd></div>
+    <div><dt>Where does our data go?</dt><dd>That depends on the job, and we agree on it first. A plain connection between two systems needs no AI. Reading documents does, and then the text goes to the AI provider we choose together.</dd></div>
+    <div><dt>Is there any tax support for this?</dt><dd>Possibly. When a project includes an AI system, the cost may qualify for the 400% deduction under the Enterprise Innovation Scheme, on up to S$50,000 a year for the Years of Assessment 2027 and 2028. Your tax adviser or IRAS can tell you whether yours does.</dd></div>
+  </dl>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2 class="big">What does your team type twice?</h2>
+  <p class="text">Write one line about it. I will tell you whether it can be connected and what it would cost.</p>
+  <a class="send" href="mailto:ethan.z.ai.dev@gmail.com?subject=We%20type%20this%20twice&amp;body=Hello%20Ethan%2C%0A%0AWhat%20we%20type%20twice%3A%0AThe%20software%20we%20use%3A%0A">Tell me what you type twice</a>
+  <div class="address"><span id="mail">ethan.z.ai.dev@gmail.com</span><button type="button" id="copy">Copy address</button></div>
+</div></section>
+</main>
+<footer><div class="wrap">For technical readers: <a href="https://github.com/ethanzaidev-collab">code and test results on GitHub</a>.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id),money=n=>'S$'+n.toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});
+function pass(){
+  const q=Math.max(0,Math.min(9999,Math.floor(+$('qty').value||0))),net=Math.round(q*385)/100,gst=Math.round(q*385*.09)/100;
+  const ok=q===40;
+  $('billed').textContent=q.toLocaleString('en-SG');
+  $('stock').textContent=ok?'now '+(112+q):'waiting';$('net').textContent=ok?money(net):'waiting';$('gst').textContent=ok?money(gst):'waiting';$('sum').textContent=ok?money(net+gst):'waiting';
+  for(const id of ['stock','net'])$(id).classList.toggle('off',!ok);$('check').classList.toggle('held',!ok);
+  $('verdict').textContent=ok?'Matches the order.':q>40?`${(q-40).toLocaleString('en-SG')} too many. Held for a person.`:`${40-q} still to come. Held for a person.`;
+}
+$('qty').addEventListener('input',pass);pass();
+document.querySelector('.screen').addEventListener('click',e=>{
+  const box=document.createElement('div');box.className='screen';box.style.cursor='auto';
+  const v=document.createElement('video');v.src='demo.mp4';v.controls=v.autoplay=v.playsInline=v.muted=true;v.style.objectFit='contain';
+  box.append(v);e.currentTarget.replaceWith(box);v.focus()});
+$('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Address copied'}
+  catch{getSelection().selectAllChildren($('mail'));b.textContent='Address selected'}
+  setTimeout(()=>b.textContent='Copy address',2500)});
+</script>
+</body>
+</html>
